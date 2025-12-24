@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bedkent - Video darslar CRUD tizimi</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-brand">
+            <div class="bedkent-logo">BEDKENT</div>
+            <div class="bedkent-subtitle">Bedkent Universiteti - Video darslar boshqaruvi</div>
+        </div>
+        <h1>🎥 Video darslar CRUD tizimi</h1>
+
+        <div class="form-container" id="formContainer">
+            <div class="form-header">
+                <h2 id="formTitle">Yangi video qo'shish</h2>
+                <button class="form-toggle" onclick="toggleForm()" id="toggleBtn">
+                    Yopish
+                </button>
+            </div>
+            <form id="videoForm" style="display: block">
+                <div class="form-group">
+                    <label>
+                        Video sarlavhasi <span class="required">*</span>
+                        <input type="text" id="title" placeholder="Masalan: JavaScript asoslari" maxlength="200" />
+                        <div class="error-message" id="titleError"></div>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Video havolasi (URL) <span class="required">*</span>
+                        <input type="url" id="url" placeholder="https://www.youtube.com/watch?v=..." />
+                        <div class="error-message" id="urlError"></div>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Davomiylik (daqiqa) <span class="required">*</span>
+                        <input type="number" id="duration" placeholder="45" min="1" max="9999" step="1" />
+                        <div class="error-message" id="durationError"></div>
+                    </label>
+                </div>
+
+                <div class="success-message" id="successMessage"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary" id="submitBtn">Saqlash</button>
+                    <button type="button" class="secondary" onclick="resetForm()">
+                        Bekor qilish
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="controls-panel">
+            <div class="search-box">
+                <input type="text" id="search" placeholder="🔍 Qidirish (sarlavha bo'yicha)..."
+                    oninput="handleSearch()" />
+            </div>
+
+            <div class="filter-group">
+                <select id="sortBy" onchange="handleSort()">
+                    <option value="">Saralash</option>
+                    <option value="title-asc">Sarlavha (A-Z)</option>
+                    <option value="title-desc">Sarlavha (Z-A)</option>
+                    <option value="duration-asc">Davomiylik (↑)</option>
+                    <option value="duration-desc">Davomiylik (↓)</option>
+                </select>
+
+                <select id="filterDuration" onchange="handleFilter()">
+                    <option value="">Davomiylik bo'yicha</option>
+                    <option value="short">Qisqa (&lt; 30 min)</option>
+                    <option value="medium">O'rtacha (30-60 min)</option>
+                    <option value="long">Uzoq (&gt; 60 min)</option>
+                </select>
+            </div>
+
+            <div class="view-toggle">
+                <button class="active" onclick="setView('table')" id="viewTable" title="Jadval ko'rinishi">
+                    📊 Jadval
+                </button>
+                <button onclick="setView('card')" id="viewCard" title="Karta ko'rinishi">
+                    🎴 Karta
+                </button>
+                <button onclick="setView('list')" id="viewList" title="Ro'yxat ko'rinishi">
+                    📋 Ro'yxat
+                </button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    Jami: <strong id="totalCount">0</strong>
+                </div>
+                <div class="stat-item">
+                    Ko'rsatilmoqda: <strong id="showingCount">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div id="tableContainer">
+            <table id="videoTable" style="display: table">
+                <thead>
+                    <tr>
+                        <th class="sortable" onclick="sortTable('index')">#</th>
+                        <th class="sortable" onclick="sortTable('title')">Sarlavha</th>
+                        <th>Havola</th>
+                        <th class="sortable" onclick="sortTable('duration')">
+                            Davomiylik
+                        </th>
+                        <th>Amallar</th>
+                    </tr>
+                </thead>
+                <tbody id="videoTableBody"></tbody>
+            </table>
+        </div>
+
+        <div id="cardContainer" style="display: none">
+            <div class="card-view" id="cardView"></div>
+        </div>
+
+        <div id="listContainer" style="display: none">
+            <div class="list-view" id="listView"></div>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">BEDKENT</div>
+                <div class="footer-text">Bedkent Universiteti - Video darslar boshqaruvi tizimi</div>
+                <div class="footer-text" style="font-size: 12px; margin-top: 10px; opacity: 0.7;">
+                    © 2024 Bedkent Universiteti. Barcha huquqlar himoyalangan.
+                </div>
+                <div class="footer-links">
+                    <a href="#">Bosh sahifa</a>
+                    <a href="#">Darslar</a>
+                    <a href="#">Kontakt</a>
+                    <a href="#">Yordam</a>
+                    <a href="/admin/">Classic Admin</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+
+</html>
